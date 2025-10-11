@@ -1,8 +1,31 @@
 from django import forms
-from django.contrib.auth.forms import UserCreationForm
-from .models import Usuario
+from django.contrib.auth.models import User
+from django.core.exceptions import ValidationError
 
-class RegistroUsuarioForm(UserCreationForm):
+class RegistroForm(forms.ModelForm):
+    password = forms.CharField(
+        label="Contraseña",
+        widget=forms.PasswordInput(attrs={'placeholder': 'Ingresa tu contraseña'})
+    )
+    confirmar_password = forms.CharField(
+        label="Confirmar contraseña",
+        widget=forms.PasswordInput(attrs={'placeholder': 'Confirma tu contraseña'})
+    )
+
     class Meta:
-        model = Usuario
-        fields = ['username', 'email', 'telefono', 'direccion', 'password1', 'password2']
+        model = User
+        fields = ['first_name', 'last_name', 'email', 'password']
+        labels = {
+            'first_name': 'Nombre',
+            'last_name': 'Apellido',
+            'email': 'Correo electrónico',
+        }
+
+    def clean(self):
+        cleaned_data = super().clean()
+        password = cleaned_data.get('password')
+        confirmar_password = cleaned_data.get('confirmar_password')
+
+        if password and confirmar_password and password != confirmar_password:
+            raise ValidationError("Las contraseñas no coinciden.")
+        return cleaned_data

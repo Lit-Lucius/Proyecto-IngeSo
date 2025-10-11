@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reseñas</title>
+    <style>
+        body {
+            font-family: "Poppins", Arial, sans-serif;
+            background: linear-gradient(135deg, #f2f6fa, #e3f0ff);
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        header {
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            padding: 25px 0;
+            margin-bottom: 40px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        header h1 {
+            margin: 0;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        form h2 {
+            margin-top: 0;
+            color: #007bff;
+            text-align: center;
+        }
+
+        form button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            display: block;
+            margin: 15px auto 0;
+            transition: 0.3s;
+        }
+
+        form button:hover {
+            background-color: #0056b3;
+            transform: scale(1.03);
+        }
+
+        h2 {
+            color: #007bff;
+            text-align: center;
+        }
+
+        .reseña {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin: 20px 0;
+            transition: 0.3s;
+        }
+
+        .reseña:hover {
+            transform: translateY(-3px);
+        }
+
+        .reseña strong {
+            font-size: 1.1em;
+        }
+
+        .estrellas {
+            color: #FFD700;
+            font-size: 1.4em;
+            letter-spacing: 2px;
+            margin: 6px 0 8px;
+        }
+
+        .reseña img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        small {
+            color: #777;
+            font-size: 0.9em;
+        }
+
+        p {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>⭐ Reseñas de Usuarios ⭐</h1>
+    </header>
+
+    <main>
+
+        <form method="post" enctype="multipart/form-data">
+            <h2>Deja tu reseña</h2>
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Publicar reseña</button>
+        </form>
+
+        <h2>Reseñas recientes</h2>
+
+        {% for r in reseñas %}
+            <div class="reseña">
+                <strong>{{ r.usuario.username }}</strong>
+                <div class="estrellas">
+                    {% for i in "12345" %}
+                        {% if forloop.counter <= r.estrellas %}
+                            ⭐
+                        {% else %}
+                            ☆
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <p>{{ r.comentario }}</p>
+                {% if r.imagen %}
+                    <img src="{{ r.imagen.url }}" alt="Imagen de la reseña">
+                {% endif %}
+                <small>Publicado el {{ r.fecha|date:"d/m/Y H:i" }}</small>
+            </div>
+        {% empty %}
+            <p style="text-align:center; color:#555;">Aún no hay reseñas.</p>
+        {% endfor %}
+
+    </main>
+
+</body>
+</html>
+
