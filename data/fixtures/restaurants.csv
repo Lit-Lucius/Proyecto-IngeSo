@@ -1,0 +1,21 @@
+id,name,address,lat,lon,price,url,cuisine_id,avg_rating,review_count
+1,Castillo Forestal,"Jose Miguel de la Barra 120, Santiago",-33.45,-70.65,3,https://castilloforestal.example,3,0,0
+2,Don Peyo,"Av. Jose Pedro Alessandri 2191, Nunoa",-33.46,-70.6,3,,1,0,0
+3,El Hoyo,"San Vicente 375, Santiago",-33.45,-70.65,3,,1,0,0
+4,La Piojera,"Aillavilu 1030, Santiago",-33.45,-70.65,1,,10,0,0
+5,Las Lanzas,"Plaza Nunoa 40, Nunoa",-33.46,-70.6,1,,10,0,0
+6,Borago,"Av. Nueva Costanera 3467, Vitacura",-33.4,-70.58,5,https://borago.example,1,0,0
+7,Golfo Di Napoli,"Av. Italia 1029, Providencia",-33.43,-70.61,3,,4,0,0
+8,DonDoh,"Isidora Goyenechea 2800, Las Condes",-33.41,-70.57,4,,5,0,0
+9,Ambrosia Bistro,"Nueva de Lyon 99, Providencia",-33.43,-70.61,5,,2,0,0
+10,Tanaka,"Av. Alonso de Cordova 3854, Vitacura",-33.4,-70.58,5,,5,0,0
+11,Peumayen,"Constitucion 136, Providencia",-33.43,-70.61,5,,12,0,0
+12,El Honesto Mike,"Av. Italia 1328, Nunoa",-33.46,-70.6,3,,10,0,0
+13,Tiramisu,"Av. Isidora Goyenechea 3141, Las Condes",-33.41,-70.57,3,https://tiramisu.example,4,0,0
+14,Liguria,"Av. Providencia 1373, Providencia",-33.43,-70.61,3,,10,0,0
+15,Del Beto,"Av. Recoleta 1556, Recoleta",-33.43,-70.64,3,,1,0,0
+16,La Cabrera al Paso,"Isidora Goyenechea 3000, Las Condes",-33.41,-70.57,3,,7,0,0
+17,Yum Cha,"Isidora Goyenechea 2800, Las Condes",-33.41,-70.57,5,,2,0,0
+18,Salvador Cocina y Cafe,"Av. Salvador 1230, Providencia",-33.43,-70.61,3,,1,0,0
+19,Na Que Ver Cocineria Chilena,"Monjitas 755, Santiago",-33.45,-70.65,1,,1,0,0
+20,Fuente Rica Rica,"Huerfanos 1377, Santiago",-33.45,-70.65,2,,8,0,0
