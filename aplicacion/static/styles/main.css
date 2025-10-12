@@ -1,3 +1,6 @@
+/* ------------------------- */
+/* Estilos navbar*/
+/* ------------------------- */
 body{                       
     background: white !important;
     background-color: white !important;
@@ -31,5 +34,96 @@ body{
     /*background: blue; /*mientras, para verlo*/
     margin: auto; /*se centra automatico*/
     padding: 20px 10px;
+}
+
+/* ------------------------- */
+/* Estilos de filtros desplegables */
+/* ------------------------- */
+
+/* Quitar flechas de todos los summary */
+summary {
+    list-style: none;           /* Quita viñeta por defecto */
+    -webkit-appearance: none;   /* Chrome, Safari */
+    -moz-appearance: none;      /* Firefox */
+    appearance: none;           /* Otros navegadores */
+}
+
+/* Asegurar que los span dentro de summary sean clickeables */
+.boton-filtros, .boton-subfiltro {
+    cursor: pointer;
+    user-select: none;
+    display: inline-block;
+}
+
+/* ------------------------- */
+/* Botón principal: gradiente rainbow nítido */
+/* ------------------------- */
+.boton-filtros {
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 5px;
+    display: inline-block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    font-size: 1.05em;
+    user-select: none;
+    overflow: hidden;
+    position: relative;
+
+    /* Fondo base azul para mantener contraste */
+    background-color: #007BFF;
+
+    /* Gradiente arcoíris nítido */
+    background: linear-gradient(270deg, red, orange, yellow, green, blue, indigo, violet, red);
+    background-size: 800% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    /* Animación suave */
+    animation: rainbowMain 20s linear infinite;
+    text-shadow: 0 0 1px rgba(0,0,0,0.3); /* ayuda a la nitidez */
+}
+
+/* ------------------------- */
+/* Sub-filtros: gradiente más lento y suave */
+/* ------------------------- */
+.boton-subfiltro {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 5px;
+    margin: 3px 0;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 30px;
+
+    /* Gradiente arcoíris más suave */
+    background: linear-gradient(270deg, red, orange, yellow, green, blue, indigo, violet, red);
+    background-size: 1200% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    /* Animación más lenta */
+    animation: rainbowSub 30s linear infinite;
+    text-shadow: 0 0 1px rgba(0,0,0,0.2);
+}
+
+/* ------------------------- */
+/* Checkbox: mover a la derecha sin afectar gradiente */
+/* ------------------------- */
+.sub-filtros label {
+    display: block;    
+    margin-left: 60px;   /* ajusta según jerarquía visual */
+}
+
+/* ------------------------- */
+/* Animaciones */
+@keyframes rainbowMain {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 0%; }
+}
+
+@keyframes rainbowSub {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 0%; }
 }
 

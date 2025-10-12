@@ -1,29 +1,60 @@
 {% extends "base.html" %}
-{% load static %}
+
 {% block contenido %}
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Página de Inicio</title>
-</head>
-<body>
-    <h1>¡Bienvenido a nuestra app!</h1>
-    <p>Esta es la página principal.</p>
-    <div>
-        <h2>Lista de Restaurantes</h2>
-        <ul>
-            {% for restaurante in restaurantes %}
-                <li>
-                    <a href="{% url 'detalle_restaurante' restaurante.id %}">
-                        {{ restaurante.name }} - {{ restaurante.address }}
-                    </a>
-                </li>
-            {% empty %}
-                <li>No hay restaurantes disponibles.</li>
-            {% endfor %}
-        </ul>
-    </div>
-</body>
-</html>
-{% endblock  %}
+<h1>¡Bienvenido a nuestra app!</h1>
+<p>Esta es la página principal.</p>
+
+<!-- Botón de filtros -->
+<section class="filtros">
+<details>
+  <summary><span class="boton-filtros">🔍 Filtros</span></summary>
+  <div class="menu-filtros">
+
+    <details>
+      <summary><span class="boton-subfiltro">⭐ Estrellas</span></summary>
+      <div class="sub-filtros">
+        <label><input type="checkbox"> ★★★★★</label><br>
+        <label><input type="checkbox"> ★★★★☆</label><br>
+        <label><input type="checkbox"> ★★★☆☆</label><br>
+        <label><input type="checkbox"> ★★☆☆☆</label><br>
+        <label><input type="checkbox"> ★☆☆☆☆</label>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="boton-subfiltro">🌱 Opciones veganas</span></summary>
+      <div class="sub-filtros">
+        <label><input type="checkbox"> Vegano</label><br>
+        <label><input type="checkbox"> Opciones veganas</label>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="boton-subfiltro">🚪 Accesibilidad</span></summary>
+      <div class="sub-filtros">
+        <label><input type="checkbox"> Rampa de acceso</label><br>
+        <label><input type="checkbox"> Baños adaptados</label>
+      </div>
+    </details>
+
+  </div>
+</details>
+
+</section>
+
+<!-- Lista de restaurantes -->
+<section>
+  <h2>Lista de Restaurantes</h2>
+  <ul>
+    {% for restaurante in restaurantes %}
+      <li>
+        <a href="{% url 'detalle_restaurante' restaurante.id %}">
+          {{ restaurante.name }} - {{ restaurante.address }}
+        </a>
+      </li>
+    {% empty %}
+      <li>No hay restaurantes disponibles.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}
