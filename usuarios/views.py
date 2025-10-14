@@ -1,26 +1,36 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import login, authenticate, logout
-from django.contrib.auth.models import User
 from django.contrib import messages
+from .models import Usuario
 from .forms import RegistroForm
+
 
 def registro(request):
     if request.method == 'POST':
         form = RegistroForm(request.POST)
         if form.is_valid():
-            usuario = User(
+            email = form.cleaned_data['email']
+
+            if Usuario.objects.filter(email=email).exists():
+                messages.error(request, "Este correo ya está registrado.")
+                return render(request, 'usuarios/registro.html', {'form': form})
+
+            usuario = Usuario.objects.create_user(
                 first_name=form.cleaned_data['first_name'],
                 last_name=form.cleaned_data['last_name'],
-                email=form.cleaned_data['email'],
-                username=form.cleaned_data['email']  # el correo será el username
+                email=email,
+                username=email,  
+                password=form.cleaned_data['password']
             )
-            usuario.set_password(form.cleaned_data['password'])
-            usuario.save()
+
             login(request, usuario)
             messages.success(request, "Registro exitoso. ¡Bienvenido!")
             return redirect('/')
+        else:
+            messages.error(request, "Por favor corrige los errores en el formulario.")
     else:
         form = RegistroForm()
+
     return render(request, 'usuarios/registro.html', {'form': form})
 
 

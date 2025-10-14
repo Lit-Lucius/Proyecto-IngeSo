@@ -2,51 +2,46 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Registro</title>
+    <title>Registro de usuario</title>
     <style>
         body {
             font-family: Arial, sans-serif;
             max-width: 500px;
-            margin: 60px auto;
+            margin: 50px auto;
             background-color: #fafafa;
-        }
-        h2 {
-            text-align: center;
-            color: #333;
         }
         form {
             background: white;
-            padding: 25px;
+            padding: 20px;
             border-radius: 10px;
             box-shadow: 0 3px 6px rgba(0,0,0,0.1);
         }
         label {
-            font-weight: bold;
             display: block;
-            margin-top: 12px;
+            margin-top: 15px;
+            font-weight: bold;
         }
         input {
             width: 100%;
             padding: 8px;
-            margin-top: 6px;
-            border-radius: 8px;
+            margin-top: 5px;
             border: 1px solid #ccc;
+            border-radius: 8px;
         }
         button {
-            width: 100%;
             margin-top: 20px;
+            width: 100%;
             padding: 10px;
             background-color: #007bff;
-            color: white;
             border: none;
             border-radius: 8px;
-            cursor: pointer;
+            color: white;
             font-size: 1em;
+            cursor: pointer;
         }
-        button:hover { background-color: #0056b3; }
-        p { text-align: center; margin-top: 10px; }
-        a { color: #007bff; text-decoration: none; }
-        a:hover { text-decoration: underline; }
+        button:hover {
+            background-color: #0056b3;
+        }
     </style>
 </head>
 <body>
@@ -56,6 +51,6 @@
         {{ form.as_p }}
         <button type="submit">Registrarse</button>
     </form>
-    <p>¿Ya tienes cuenta? <a href="{% url 'login' %}">Inicia sesión aquí</a></p>
 </body>
 </html>
+

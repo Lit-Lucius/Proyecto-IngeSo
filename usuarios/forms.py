@@ -1,6 +1,8 @@
 from django import forms
-from django.contrib.auth.models import User
+from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
+
+Usuario = get_user_model()
 
 class RegistroForm(forms.ModelForm):
     password = forms.CharField(
@@ -13,8 +15,8 @@ class RegistroForm(forms.ModelForm):
     )
 
     class Meta:
-        model = User
-        fields = ['first_name', 'last_name', 'email', 'password']
+        model = Usuario
+        fields = ['first_name', 'last_name', 'email']
         labels = {
             'first_name': 'Nombre',
             'last_name': 'Apellido',
