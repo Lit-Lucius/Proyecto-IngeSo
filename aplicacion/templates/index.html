@@ -4,129 +4,151 @@
 <h1>¡Bienvenido a nuestra app!</h1>
 <p>Esta es la página principal.</p>
 
-<!-- Botón de filtros -->
-<section class="filtros">
-<details>
-  <summary><span class="boton-filtros">🔍 Filtros</span></summary>
-  <div class="menu-filtros">
+<!-- Botón que abre la ventana emergente -->
+<button class="btn-filtros" data-bs-toggle="modal" data-bs-target="#filtrosModal">
+  🔍 Filtros
+</button>
 
-    <details>
-      <summary><span class="boton-subfiltro">⭐ Estrellas</span></summary>
-      <div class="sub-filtros">
-        <label><input type="checkbox"> ★★★★★</label><br>
-        <label><input type="checkbox"> ★★★★☆</label><br>
-        <label><input type="checkbox"> ★★★☆☆</label><br>
-        <label><input type="checkbox"> ★★☆☆☆</label><br>
-        <label><input type="checkbox"> ★☆☆☆☆</label>
+
+<!-- VENTANA EMERGENTE -->
+<div class="modal fade" id="filtrosModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Filtros</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
-    </details>
 
-    <details>
-      <summary><span class="boton-subfiltro">🌱 Opciones veganas</span></summary>
-      <div class="sub-filtros">
-        <label><input type="checkbox"> Vegano</label><br>
-        <label><input type="checkbox"> Opciones veganas</label>
+      <div class="modal-body">
+
+        <!-- TODOS LOS FILTROS ORIGINALES -->
+        <section class="filtros">
+
+          <details>
+            <summary><span class="boton-subfiltro">⭐ Estrellas</span></summary>
+            <div class="sub-filtros">
+              <label><input type="checkbox"> ★★★★★</label><br>
+              <label><input type="checkbox"> ★★★★☆</label><br>
+              <label><input type="checkbox"> ★★★☆☆</label><br>
+              <label><input type="checkbox"> ★★☆☆☆</label><br>
+              <label><input type="checkbox"> ★☆☆☆☆</label>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="boton-subfiltro">🌱 Opciones veganas</span></summary>
+            <div class="sub-filtros">
+              <label><input type="checkbox"> Vegano</label><br>
+              <label><input type="checkbox"> Opciones veganas</label>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="boton-subfiltro">🚪 Accesibilidad</span></summary>
+            <div class="sub-filtros">
+              <label><input type="checkbox"> Rampa de acceso</label><br>
+              <label><input type="checkbox"> Baños adaptados</label>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="boton-subfiltro">🍃 Espacios al aire libre</span></summary>
+            <div class="sub-filtros">
+              <label><input type="checkbox"> Tiene terraza</label><br>
+              <label><input type="checkbox"> Tiene mesas fuera del local</label><br>
+              <label><input type="checkbox"> Tiene espacios abiertos</label>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="boton-subfiltro">🐕‍🦺 Mascotas</span></summary>
+            <div class="sub-filtros">
+              <label><input type="checkbox"> Tiene espacios para mascotas</label><br>
+              <label><input type="checkbox"> Acepta mascotas (pero no tiene espacios para estas)</label><br>
+              <label><input type="checkbox"> No acepta mascotas</label>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="boton-subfiltro">🍝 Tipo de comida</span></summary>
+            <div class="sub-filtros">
+              <label><input type="checkbox"> Italiana</label><br>
+              <label><input type="checkbox"> China</label><br>
+              <label><input type="checkbox"> Chilena</label><br>
+              <label><input type="checkbox"> Mexicana</label><br>
+              <label><input type="checkbox"> Peruana</label><br>
+              <label><input type="checkbox"> Pizzas</label><br>
+              <label><input type="checkbox"> Sushi</label><br>
+              <label><input type="checkbox"> Hamburguesas</label>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="boton-subfiltro">💲Precio promedio de comida completa</span></summary>
+            <div class="sub-filtros">
+              <label><input type="checkbox"> Menos de 10.000 pesos</label><br>
+              <label><input type="checkbox"> 10.000 - 20.000 pesos</label><br>
+              <label><input type="checkbox"> 20.000 - 30.000 pesos</label><br>
+              <label><input type="checkbox"> Más de 40.000 pesos</label>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="boton-subfiltro">⏳ Tiempo de espera</span></summary>
+            <div class="sub-filtros">
+              <label><input type="checkbox"> 10–30 min</label><br>
+              <label><input type="checkbox"> 31 min – 1 hr</label><br>
+              <label><input type="checkbox"> Más de 1 hr</label>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="boton-subfiltro">🏷️ Ofertas y promociones</span></summary>
+            <div class="sub-filtros">
+              <label><input type="checkbox"> Descuentos</label><br>
+              <label><input type="checkbox"> Ofertas especiales</label>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="boton-subfiltro">♻️ Ecológicos</span></summary>
+            <div class="sub-filtros">
+              <label><input type="checkbox"> Envases ecológicos</label><br>
+              <label><input type="checkbox"> Políticas de reciclaje</label>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="boton-subfiltro">🍷 Patente de alcohol</span></summary>
+            <div class="sub-filtros">
+              <label><input type="checkbox"> Tipo C</label><br>
+              <label><input type="checkbox"> Tipo D</label><br>
+              <label><input type="checkbox"> Tipo E</label>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="boton-subfiltro">🕺 Actividades extra</span></summary>
+            <div class="sub-filtros">
+              <label><input type="checkbox"> Música en vivo</label><br>
+              <label><input type="checkbox"> Música y baile</label><br>
+              <label><input type="checkbox"> Show interactivo</label><br>
+              <label><input type="checkbox"> Karaoke</label>
+            </div>
+          </details>
+
+        </section>
+
       </div>
-    </details>
 
-    <details>
-      <summary><span class="boton-subfiltro">🚪 Accesibilidad</span></summary>
-      <div class="sub-filtros">
-        <label><input type="checkbox"> Rampa de acceso</label><br>
-        <label><input type="checkbox"> Baños adaptados</label>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        <button class="btn btn-primary">Aplicar filtros</button>
       </div>
-    </details>
-
-    <details>
-      <summary><span class="boton-subfiltro">🍃 Espacios al aire libre</span></summary>
-      <div class="sub-filtros">
-        <label><input type="checkbox"> Tiene terraza</label><br>
-        <label><input type="checkbox"> Tiene mesas fuera del local</label><br>
-        <label><input type="checkbox"> Tiene espacios abiertos</label>
-      </div>
-    </details>
-
-    <details>
-      <summary><span class="boton-subfiltro">🐕‍🦺 Mascotas </span></summary>
-      <div class="sub-filtros">
-        <label><input type="checkbox"> Tiene espacios para mascotas</label><br>
-        <label><input type="checkbox"> Acepta mas mascotas (pero no tiene un espacios para estas)</label><br>
-        <label><input type="checkbox"> No acepta mascotas</label>
-      </div>
-    </details>
-
-    <details>
-      <summary><span class="boton-subfiltro">🍝 Tipo de comida</span></summary>
-      <div class="sub-filtros">
-        <label><input type="checkbox"> Italiana</label><br>
-        <label><input type="checkbox"> China</label><br>
-        <label><input type="checkbox"> Chilena</label><br>
-        <label><input type="checkbox"> Mexicana</label><br>
-        <label><input type="checkbox"> Peruana</label><br>
-        <label><input type="checkbox"> Pizzas</label><br>
-        <label><input type="checkbox"> Sushi</label><br>
-        <label><input type="checkbox"> Hamburguezas</label>
-      </div>
-    </details>
-
-    <details>
-      <summary><span class="boton-subfiltro">💲Precio promedio de comida completa</span></summary>
-      <div class="sub-filtros">
-        <label><input type="checkbox"> Menos de 10.000 pesos </label><br>
-        <label><input type="checkbox"> Entre 10.000 y 20.000 pesos</label><br>
-        <label><input type="checkbox"> Entre 20.000 y 30.000 pesos</label><br>
-        <label><input type="checkbox"> Mas de 40.000 pesos</label>
-      </div>
-    </details>
-
-    <details>
-      <summary><span class="boton-subfiltro">⏳ Tiempo de espera promedio para la entrega de comida</span></summary>
-      <div class="sub-filtros">
-        <label><input type="checkbox"> 10 a 30 min. de espera</label><br>
-        <label><input type="checkbox"> 31 min. a 1 hr. de espera</label><br>
-        <label><input type="checkbox"> Mas de 1 hr. de espera</label>
-      </div>
-    </details>
-
-    <details>
-      <summary><span class="boton-subfiltro">🏷️ Ofertas y promociones</span></summary>
-      <div class="sub-filtros">
-        <label><input type="checkbox"> Tiene descuentos en sus productos</label><br>
-        <label><input type="checkbox"> Tiene ofertas al comprar productos</label>
-      </div>
-    </details>
-
-    <details>
-      <summary><span class="boton-subfiltro">♻️ Ecológicos</span></summary>
-      <div class="sub-filtros">
-        <label><input type="checkbox"> Usa envases y bombillas ecologicos</label><br>
-        <label><input type="checkbox"> Tiene politicas de reciclado</label>
-      </div>
-    </details>
-
-    <details>
-      <summary><span class="boton-subfiltro">🍷 Patente de alcohol</span></summary>
-      <div class="sub-filtros">
-        <label><input type="checkbox"> Tiene patente de alcohol tipo C (consumo de alcohol con comida)</label><br>
-        <label><input type="checkbox"> Tiene patente de alcohol tipo D (consumo de alcohol sin necesidad comida)</label><br>
-        <label><input type="checkbox"> Tiene patente de alcohol tipo E (consumo de alcohol con espectaculo o musica bailable)</label>
-      </div>
-    </details>
-
-    <details>
-      <summary><span class="boton-subfiltro">🕺 Actividades extra</span></summary>
-      <div class="sub-filtros">
-        <label><input type="checkbox"> Tiene musica en vivo</label><br>
-        <label><input type="checkbox"> Tiene musica y espacio para baile</label><br>
-        <label><input type="checkbox"> Tiene show interactivo</label><br>
-        <label><input type="checkbox"> Tiene karaoke</label>
-      </div>
-    </details>
-
+    </div>
   </div>
-</details>
-
-</section>
+</div>
 
 <!-- Lista de restaurantes -->
 <section>
@@ -143,4 +165,5 @@
     {% endfor %}
   </ul>
 </section>
+
 {% endblock %}
