@@ -1,4 +1,4 @@
-{% load static %} <!--Para cargar css-->
+{% load static %}
 
 <!DOCTYPE html>
 <html>
@@ -8,23 +8,27 @@
         <title>Base para la parte de arriba</title>
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-        <link rel="stylesheet" href="{% static 'styles/main.css' %}"> <!--Para cargar css-->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
+        <link rel="stylesheet" href="{% static "styles/main.css" %}"> <!--Para cargar css-->
     </head>
     <body>
 <!-- Crea links para clickear -->
-<nav class="custom-navbar">
-    <ul class="navbar-menu">
-        <li><a href="/">Inicio</a></li>
-    </ul>
+<nav class="navbar container"> 
+    <ul>
+        <li>
+            <a href="/">
+                Inicio
+            </a>
+        </li>
+ 
 </nav>
 
 <!-- Esto indica que abajo de la plantilla ira el contenido de la pagina-->
 <main class="container">
-{% block contenido %}
-{% endblock  %}
+  {% block contenido %}{% endblock %}
 </main>
-    </body>
+
+{% block footer %}{% endblock %}
+
+</body>
 </html>
+
