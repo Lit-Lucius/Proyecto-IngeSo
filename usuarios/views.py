@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 
+from aplicacion.forms import RestaurantReviewForm
 from aplicacion.models import RestaurantReview
 from .forms import RegistroUsuarioForm
 from django.contrib.auth.decorators import login_required
@@ -65,18 +66,32 @@ def resenas(request):
     })
 
 @login_required
-def editar_resena(request, id):
-    resena = get_object_or_404(RestaurantReview, id=id, user=request.user)
+@login_required
+def editar_resena(request, review_id):
+    # 1. Obtener la reseña (asegurando que exista)
+    review = get_object_or_404(RestaurantReview, pk=review_id)
 
-    if request.method == "POST":
-        contenido = request.POST.get("contenido")
-        resena.contenido = contenido
-        resena.save()
-        return redirect("resenas")
+    # 2. Seguridad: Solo el dueño puede editarla
+    if request.user != review.user:
+        return redirect('home') # O mandar un error 403
 
-    return render(request, "usuarios/editar_resena.html", {
-        "resena": resena
-    })
+    if request.method == 'POST':
+        # 3. Cargamos el formulario con los datos nuevos (POST) Y la instancia vieja
+        form = RestaurantReviewForm(request.POST, request.FILES, instance=review)
+        
+        if form.is_valid():
+            form.save()
+            
+            # Opcional: Recalcular promedio del restaurante por si cambió el rating
+            # (Puedes copiar la lógica de promedio de crear_resena aquí si quieres ser exacto)
+            
+            messages.success(request, "Reseña actualizada correctamente.")
+            return redirect('resenas') # O a donde quieras redirigir
+    else:
+        # 4. GET: Cargamos el formulario "lleno" con los datos de la reseña (instance=review)
+        form = RestaurantReviewForm(instance=review)
+
+    return render(request, 'usuarios/editar_resena.html', {'form': form, 'resena': review})
 
 @login_required
 def eliminar_resena(request, id):

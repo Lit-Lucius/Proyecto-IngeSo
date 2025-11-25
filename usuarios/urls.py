@@ -11,6 +11,6 @@ urlpatterns = [
     path('favoritos/', favoritos, name='favoritos'),
     path('resenas/', resenas, name='resenas'),
     path('editar/', views.editar_perfil, name='editar_perfil'),
-    path('resenas/editar/<int:id>/', views.editar_resena, name='editar_resena'),
+    path('resenas/editar/<int:review_id>/', views.editar_resena, name='editar_resena'),
     path('resenas/eliminar/<int:id>/', views.eliminar_resena, name='eliminar_resena'),
 ]

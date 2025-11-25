@@ -82,6 +82,9 @@
 /* ==========================================================================
    3. FORMULARIO (Inputs y Textareas)
    ========================================================================== */
+/* ==========================================================================
+   3. FORMULARIO (Inputs y Textareas)
+   ========================================================================== */
 .form-group { margin-bottom: 1.25rem; }
     
 .form-group label { 
@@ -90,28 +93,33 @@
     font-weight: 600; 
 }
 
+/* AQUI ESTÁ EL CAMBIO: Agregamos .edit-container a la lista de selectores */
 .modal-content input[type="number"],
 .modal-content textarea,
-.modal-content input[type="text"] {
-    width: 100%;
+.modal-content input[type="text"],
+.edit-container input[type="number"], /* <--- Nuevo */
+.edit-container textarea,             /* <--- Nuevo */
+.edit-container input[type="text"] {  /* <--- Nuevo */
+    width: 100%;             /* Esto hará que ocupen todo el ancho disponible */
     background: var(--elev);
     color: var(--fg);
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 0.75rem;
     font-family: inherit;
-    box-sizing: border-box;
+    box-sizing: border-box;  /* Crucial para que el padding no deforme el ancho */
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-/* Quitar flechas de input number (Chrome, Safari, Edge, Opera) */
-input[type=number]::-webkit-outer-spin-button,
-input[type=number]::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
+/* Efecto al hacer clic dentro (Focus) para que se ilumine verde */
+.modal-content input:focus,
+.modal-content textarea:focus,
+.edit-container input:focus,
+.edit-container textarea:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent);
 }
-/* Quitar flechas en Firefox */
-input[type=number] { -moz-appearance: textfield; }
-
 
 /* ==========================================================================
    4. WIDGET DE TAGS (Lista con Scroll)
