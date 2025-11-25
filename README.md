@@ -52,14 +52,14 @@ DCC-CC4401/2025-2-CC4401-grupo-6/
 │   ├── load_fixture.py         # Script para poblar base de datos
 │   └── README.md               # Consideraciones para ejecutar scripts
 │
-├── mi_espacio/                 
+├── mi_espacio/                 # Carpeta para la configuración de la aplicación
 │   ├── __init__.py             # Indica que esta carpeta es un paquete Python
 │   ├── asgi.py                 # Configuración para servidores asíncronos
 │   ├── settings.py             # CONFIGURACIÓN GLOBAL: Base de datos, Idioma, Apps instaladas, Rutas estáticas
 │   ├── urls.py                 # Dirige el tráfico a 'aplicacion' o 'usuarios'
 │   └── wsgi.py                 # Configuración para servidores web estándar 
 │
-├── tools/
+├── tools/                      # Herramientas extra de utilidad
 │   └── check_home.py           # Script de diagnóstico para verificar el estado de la página de inicio
 │
 ├── usuarios/                   # Aplicación dedicada a gestión de cuentas
@@ -90,6 +90,7 @@ DCC-CC4401/2025-2-CC4401-grupo-6/
 git clone https://github.com/DCC-CC4401/2025-2-CC4401-grupo-6.git
 cd DCC-CC4401/2025-2-CC4401-grupo-6/
 ```
+
 2. Crear y activar un entorno virtual:
 ```bash
 python -m venv venv
@@ -98,30 +99,91 @@ venv\Scripts\activate
 # macOS/Linux
 source venv/bin/activate
 ```
+
 3. Instalar dependencias
 ```bash
 pip install -r requirements.txt
 ```
+
 4. Ejecutar migraciones
 ```bash
+# Si no se incluyen los archivos de migración,
+# ejecutar primero: python manage.py makemigrations
 python manage.py migrate
 ```
-5. Crear superusuario(opcional)
+
+5. Cargar datos iniciales (si al clonar, no están cargados):
+```bash
+# 1. Cargar estructura y datos (Restaurantes, Platos, Tags)
+python data/load_fixture.py
+
+# 2. Asociar imágenes a los restaurantes
+python cargar_fotos.py
+```
+
+6. Crear superusuario(opcional)
 ```bash
 python manage.py createsuperuser
 ```
-6. Iniciar servidor
+
+7. Iniciar servidor
 ```bash
 python manage.py runserver
 ```
+
 ## Uso
-- Acceder al panel de administración en `http://localhost:8000/admin` para añadir 
-restaurantes y tags.
-- Los usuarios pueden registrarse, filtrar restaurantes por tags, dejar valoraciones
-y subir fotos.
+
+Una vez que el servidor esté corriendo (python manage.py runserver), puedes acceder a la aplicación desde tu navegador en: http://127.0.0.1:8000/.
+
+1. **Panel de Administración (Backend)**:
+    Para gestionar la base de datos (agregar restaurantes, crear etiquetas, moderar fotos), utiliza el panel de Django. 
+    1. Ve a: http://127.0.0.1:8000/admin/
+    2. Inicia sesión con el superusuario que creaste en la instalación.
+    3. Desde aquí puedes:
+        - Restaurantes: Crear locales, asignarles ubicación (lat/lon) y tipos de cocina.
+        - Platos: Agregar el menú de cada restaurante con sus precios.
+        - Etiquetas (Tags): Gestionar etiquetas como "Vegano", "Pet Friendly", etc.
+        - Fotos: Subir fotos oficiales para la galería. Nota: Las fotos también se pueden cargar masivamente usando el script cargar_fotos.py.
+
+2. **Navegación y Búsqueda**:
+    Cualquier usuario (registrado o no) puede navegar por el sitio.
+- Home: Muestra un listado de restaurantes destacados con su foto de portada.
+- Buscador: En la barra de navegación puedes buscar por:
+    - Nombre del restaurante o plato.
+    - Filtros avanzados: Rango de precio, Calificación mínima y Etiquetas - específicas.
+
+3. **Dejar una Reseña (Usuarios Registrados)**:
+    La funcionalidad principal de interacción requiere una cuenta de usuario.
+    1. Registro/Login: Crea una cuenta o inicia sesión.
+    2. Detalle del Restaurante: Entra a la ficha de un restaurante. Verás la galería de fotos, información, menú y la sección de reseñas.
+    3. Añadir Reseña:
+        - Haz clic en el botón "+ Añadir Reseña" (solo visible si estás logueado).
+        - Se abrirá una ventana modal.
+        - Ingresa tu calificación (1-7), un comentario, selecciona etiquetas (ej: "Rápido", "Sabroso") y opcionalmente sube una foto de tu experiencia.
+        - Al guardar, el promedio del restaurante se actualizará automáticamente.
+
+4. **Gestión de Reseñas**:
+    Los usuarios pueden gestionar su propio contenido.
+    - Ve a la sección "Mis Reseñas" (en el menú de usuario).
+    - Verás un listado de todas tus opiniones.
+    - **Editar**: Abre el formulario para modificar texto, nota o foto.
+    - **Eliminar**: Abre un modal de confirmación para borrar la reseña permanentemente.
 
 ## Tecnologías
+
 - Python 3.x
 - Django 4.x
 - SQLite (por defecto)
 - HTML, CSS, JS
+
+## Autores
+
+Grupo 6 - CC4401-1:
+
+- Benjamín Alcaíno
+- Juan Balboa
+- Amanda Chiong
+- Maira Rojas
+- Luciano Tapia
+- Emiliano Vásquez
+
