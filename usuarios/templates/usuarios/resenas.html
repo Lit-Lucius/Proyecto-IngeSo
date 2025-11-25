@@ -4,10 +4,11 @@
 {% block title %}Mis Reseñas{% endblock %}
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'styles/mis_resenas.css' %}">
+<link rel="stylesheet" href="{% static 'styles/usuarios.css' %}">
+<link rel="stylesheet" href="{% static 'styles/create_resena.css' %}">
 {% endblock %}
 
 {% block contenido %}
-<link rel="stylesheet" href="{% static 'styles/usuarios.css' %}">
 
 <h1>Mis Reseñas</h1>
 
@@ -31,7 +32,11 @@
 
         <div class="resena-acciones">
             <a class="btn-editar" href="{% url 'editar_resena' r.id %}">Editar</a>
-            <a class="btn-eliminar" href="{% url 'eliminar_resena' r.id %}">Eliminar</a>
+            <button type="button" 
+                    class="btn-eliminar" 
+                    onclick="confirmarEliminacion('{% url 'eliminar_resena' r.id %}')">
+                Eliminar
+            </button>
         </div>
 
     </li>
@@ -42,5 +47,59 @@
 {% else %}
 <p>No has escrito reseñas todavía.</p>
 {% endif %}
+
+<div id="deleteModal" class="modal-overlay">
+    <div class="modal-content" style="text-align: center;">
+        <span class="close-btn" onclick="cerrarModalEliminar()">&times;</span>
+        
+        <h2 style="color: #ef4444;">¿Eliminar Reseña?</h2>
+        <p style="margin: 20px 0; color: var(--fg);">
+            ¿Estás seguro de que quieres borrar esta opinión? <br>
+            Esta acción no se puede deshacer.
+        </p>
+
+        <form id="formEliminarResena" method="POST" action="">
+            {% csrf_token %}
+            
+            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+                <button type="button" onclick="cerrarModalEliminar()" 
+                        class="btn-editar" style="cursor: pointer;">
+                    Cancelar
+                </button>
+                
+                <button type="submit" class="btn-eliminar" style="cursor: pointer;">
+                    Sí, eliminar
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function confirmarEliminacion(urlBorrado) {
+        // 1. Obtenemos el modal y el formulario
+        const modal = document.getElementById('deleteModal');
+        const form = document.getElementById('formEliminarResena');
+        
+        // 2. Asignamos la URL de borrado al 'action' del formulario
+        //    Esto hace que al dar "Sí", se envíe el POST a /resenas/eliminar/X/
+        form.action = urlBorrado;
+        
+        // 3. Mostramos el modal
+        modal.style.display = 'flex';
+    }
+
+    function cerrarModalEliminar() {
+        document.getElementById('deleteModal').style.display = 'none';
+    }
+
+    // Cerrar si clicamos fuera
+    window.onclick = function(event) {
+        const modal = document.getElementById('deleteModal');
+        if (event.target == modal) {
+            cerrarModalEliminar();
+        }
+    }
+</script>
 
 {% endblock %}

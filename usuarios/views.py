@@ -93,17 +93,25 @@ def editar_resena(request, review_id):
 
     return render(request, 'usuarios/editar_resena.html', {'form': form, 'resena': review})
 
+
 @login_required
-def eliminar_resena(request, id):
-    resena = get_object_or_404(RestaurantReview, id=id, user=request.user)
-
-    if request.method == "POST":
-        resena.delete()
-        return redirect("resenas")
-
-    return render(request, "usuarios/eliminar_resena.html", {
-        "resena": resena
-    })
+def eliminar_resena(request, review_id):
+    review = get_object_or_404(RestaurantReview, pk=review_id)
+    
+    # Seguridad: Solo el dueño borra
+    if request.user == review.user:
+        # Si es POST (viene del modal) -> Borramos
+        if request.method == 'POST':
+            review.delete()
+            messages.success(request, "Reseña eliminada correctamente.")
+            return redirect('resenas') # Redirige a la misma lista
+            
+        # Si por alguna razón entran por GET (url directa),
+        # podriamos redirigir o mostrar la página antigua. 
+        # Como ahora usamos modal, lo mejor es redirigir a la lista si entran por GET.
+        return redirect('resenas') 
+        
+    return redirect('home')
 
 
 @login_required
