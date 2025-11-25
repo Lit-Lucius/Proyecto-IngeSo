@@ -28,11 +28,17 @@ DCC-CC4401/2025-2-CC4401-grupo-6/
 |
 ├── aplicacion/                 # Carpeta de la aplicación principal
 │   ├── migrations/             # Historial de cambios en la estructura de la base de datos
+│   │
 │   ├── static/                 # Archivos estáticos públicos
 │   │   ├── js/                 # Scripts de JavaScript
 │   │   └── styles/             # Hojas de estilo CSS
+│   │
 │   ├── templates/              # Plantillas HTML
 │   │   └──_componentes         # Fragmentos HTML reutilizables
+│   │
+│   ├── templatetags/           # Carpeta para acciones que Django no trae por defecto
+│   │   ├── __init__.py         # Indica que esta carpeta es un paquete de Python
+│   │   └── pathquote.py        # Limpia ruta de archivo compleja para pasarla a URL
 │   │
 │   ├── __init__.py             # Indica que esta carpeta es un paquete de Python
 │   ├── admin.py                # Configuración del panel de administración
