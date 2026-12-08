@@ -1,5 +1,16 @@
 # ComidApp
 
+Aplicación web en Django para buscar restaurantes según preferencias y publicar reseñas. Proyecto en equipo del curso CC4401 (Grupo 6).
+
+## Mi aporte
+
+Fue un trabajo en equipo; mi parte fue acotada:
+
+- Ventana de filtros de búsqueda (plantilla, CSS y JavaScript).
+- Ajustes para que la búsqueda se active al filtrar solo por etiquetas o tipo de cocina.
+- Filtro de plantilla para las rutas de las fotos.
+- Resolución de conflictos de integración y retiro de la base de datos del control de versiones.
+
 ## Descripción
 Esta es una aplicación web desarrollada en Django que permite a los usuarios
 descubrir y valorar restaurantes según sus necesidades específicas y preferencias.
@@ -11,7 +22,7 @@ Los restaurantes pueden ser filtrados mediante **tags**, tales como:
 - Acceso a mascotas
 - Calidad de atención al cliente, etc.
 
-En cuanto al usuario, la aplicacion responde a dos historias de usuario; en primer lugar, a la capacidad del usuario registrado de subir, editar y eliminar sus propias valoraciones, fotos y comentarios (resñas) acerca de algún restaurante que hayan visitado, con la finalidad de compartir sus apreciaciones; por otro lado, se le permite al usuario justamente aprovechar de la funcionalidad de los filtros para buscar cuál restaurante se acerca a sus preferencias o requisitos.
+En cuanto al usuario, la aplicacion responde a dos historias de usuario; en primer lugar, a la capacidad del usuario registrado de subir, editar y eliminar sus propias valoraciones, fotos y comentarios (reseñas) acerca de algún restaurante que hayan visitado, con la finalidad de compartir sus apreciaciones; por otro lado, se le permite al usuario justamente aprovechar de la funcionalidad de los filtros para buscar cuál restaurante se acerca a sus preferencias o requisitos.
 
 ## Características
 - Registro y autenticación de usuarios.
@@ -24,7 +35,7 @@ En cuanto al usuario, la aplicacion responde a dos historias de usuario; en prim
 ## Estructura del proyecto
 
 ```bash
-DCC-CC4401/2025-2-CC4401-grupo-6/
+Proyecto-IngeSo/
 |
 ├── aplicacion/                 # Carpeta de la aplicación principal
 │   ├── migrations/             # Historial de cambios en la estructura de la base de datos
@@ -58,7 +69,7 @@ DCC-CC4401/2025-2-CC4401-grupo-6/
 │   ├── load_fixture.py         # Script para poblar base de datos
 │   └── README.md               # Consideraciones para ejecutar scripts
 │
-├── mi_espacio/                 # Carpeta para la configuración de la aplicación
+├── miespacio/                  # Carpeta para la configuración de la aplicación
 │   ├── __init__.py             # Indica que esta carpeta es un paquete Python
 │   ├── asgi.py                 # Configuración para servidores asíncronos
 │   ├── settings.py             # CONFIGURACIÓN GLOBAL: Base de datos, Idioma, Apps instaladas, Rutas estáticas
@@ -82,19 +93,17 @@ DCC-CC4401/2025-2-CC4401-grupo-6/
 │
 ├── .gitignore                  # Lista de archivos que Git debe ignorar
 ├── cargar_fotos.py             # Script auxiliar para reparar/asociar fotos a restaurantes existentes
-├── db.sqlite3                  # Base de datos local
 ├── manage.py                   # Para ejecutar comandos en Django
 ├── README.md                   # Documentación general del proyecto
 ├── requirements.txt            # Lista de librerías necesarias
-└── server-log.txt              # Archivo de texto donde se guardan los errores o actividades del servidor
 ```
 
 ## Instalación
 
 1. Clonar el repositorio:
 ```bash
-git clone https://github.com/DCC-CC4401/2025-2-CC4401-grupo-6.git
-cd DCC-CC4401/2025-2-CC4401-grupo-6/
+git clone https://github.com/Lit-Lucius/Proyecto-IngeSo.git
+cd Proyecto-IngeSo
 ```
 
 2. Crear y activar un entorno virtual:
@@ -118,8 +127,9 @@ pip install -r requirements.txt
 python manage.py migrate
 ```
 
-5. Cargar datos iniciales (si al clonar, no están cargados):
+5. Cargar datos iniciales (la base de datos no viene en el repositorio):
 ```bash
+# Ejecutar desde la raíz del repositorio
 # 1. Cargar estructura y datos (Restaurantes, Platos, Tags)
 python data/load_fixture.py
 
@@ -156,7 +166,7 @@ Una vez que el servidor esté corriendo (python manage.py runserver), puedes acc
 - Home: Muestra un listado de restaurantes destacados con su foto de portada.
 - Buscador: En la barra de navegación puedes buscar por:
     - Nombre del restaurante o plato.
-    - Filtros avanzados: Rango de precio, Calificación mínima y Etiquetas - específicas.
+    - Filtros avanzados: Rango de precio, Calificación mínima y Etiquetas específicas.
 
 3. **Dejar una Reseña (Usuarios Registrados)**:
     La funcionalidad principal de interacción requiere una cuenta de usuario.
@@ -177,8 +187,8 @@ Una vez que el servidor esté corriendo (python manage.py runserver), puedes acc
 
 ## Tecnologías
 
-- Python 3.x
-- Django 4.x
+- Python 3.10 o superior
+- Django 5.2
 - SQLite (por defecto)
 - HTML, CSS, JS
 
@@ -192,4 +202,3 @@ Grupo 6 - CC4401-1:
 - Maira Rojas
 - Luciano Tapia
 - Emiliano Vásquez
-
