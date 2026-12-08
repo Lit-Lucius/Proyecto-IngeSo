@@ -2,15 +2,6 @@
 
 Aplicación web en Django para buscar restaurantes según preferencias y publicar reseñas. Proyecto en equipo del curso CC4401 (Grupo 6).
 
-## Mi aporte
-
-Fue un trabajo en equipo; mi parte fue acotada:
-
-- Ventana de filtros de búsqueda (plantilla, CSS y JavaScript).
-- Ajustes para que la búsqueda se active al filtrar solo por etiquetas o tipo de cocina.
-- Filtro de plantilla para las rutas de las fotos.
-- Resolución de conflictos de integración y retiro de la base de datos del control de versiones.
-
 ## Descripción
 Esta es una aplicación web desarrollada en Django que permite a los usuarios
 descubrir y valorar restaurantes según sus necesidades específicas y preferencias.
